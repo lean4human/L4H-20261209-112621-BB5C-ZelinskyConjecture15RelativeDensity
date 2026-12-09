@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty prime product at one equals one. One is deficient and zero falls outside the counting interval, so neither can affect the conjecture through a boundary convention for the radical.",
+      "clause": "radical-and-valuation",
+      "conclusion": "The threshold uses twice the product of distinct prime divisors, and the component being compared is the power with exponent one larger than that prime's valuation.",
+      "definitions": "Nat.primeFactors supplies exactly the distinct primes dividing n on this domain. The product gives rad(n), and n.factorization p gives the corresponding exponent v_p(n). The divisor sum in the same excerpt is audited with primitive non-deficiency.",
+      "dependencies": "The target uses Mathlib's natural number prime factorization, its prime factor finset and finite products. Natural values are coerced to the reals in the component inequality.",
+      "hypotheses": "The interpretation as the product of prime divisors uses n positive. The component test invokes this product only for n at least two and its valuation only at a member of primeFactors.",
+      "nonvacuity": "At n = 945 the radical is 105 and v_3(n) = 3. This illustrates that the multiplicity contributes to the component exponent while 3 occurs once in the radical.",
+      "quantifiers": "For each positive integer n the radical ranges over the full finite set of its distinct prime divisors. The valuation is read separately for each such prime.",
+      "scope_and_credit": "Joshua Zelinsky defines the radical and uses positive prime exponents in §1, printed page 1 of arXiv:2005.12115v5. These definitions feed his set B in §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality excludes n = 2, whose only component power and threshold both equal four. If an empty factorization convention adds one to B, it leaves B intersected with C_M unchanged because sigma(1) = 1.",
+      "clause": "all-component-bounds",
+      "conclusion": "Membership in B requires every prime-power component bound to hold. This is the set intersected with the prime-avoiding family in the numerator.",
+      "definitions": "The base is the prime divisor p, the exponent is its natural valuation plus one, and the right-hand side is twice the radical of that same n.",
+      "dependencies": "The component predicate uses the preceding radical and Mathlib's factorization evaluation. Coercing natural values into the reals preserves the strict bound.",
+      "hypotheses": "The branch n at least two makes the prime factorization nonempty, and the strict comparison uses a real coercion of the exact integer quantities.",
+      "nonvacuity": "The paper gives 945 as a member of B. Its powers at the shifted exponents are 81, 25 and 49, each below twice its radical, 210.",
+      "quantifiers": "For each candidate n the Lean binder ranges over every prime factor. This is the universal condition on i used for B in §3, printed page 9.",
+      "scope_and_credit": "Zelinsky defines B in §3, printed page 9. The universal bound here tracks B, while the separate component existence claim in Conjecture 1 ranges existentially.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proper-divisor restriction excludes n itself from the deficiency test. One is deficient, and zero is outside the interval of both counts.",
+      "clause": "primitive-non-deficiency",
+      "conclusion": "A counted member must be non-deficient and every positive proper divisor must be strictly deficient. Perfect numbers may pass the first comparison by equality.",
+      "definitions": "ArithmeticFunction.sigma 1 equals the sum of positive divisors. In the real order, the negation of sigma(n) < 2n expresses sigma(n) at least 2n.",
+      "dependencies": "This clause uses Mathlib's divisor finset, the divisor-sum arithmetic function at exponent one and the order of the reals. It is defined in the frozen target.",
+      "hypotheses": "Finset.Icc 1 X restricts both counts to positive n. Membership in n.divisors and the strict inequality d < n enforce the two parts of being a positive proper divisor.",
+      "nonvacuity": "The number 6 witnesses the equality boundary because its divisor sum is 12 and the divisor sums of 1, 2 and 3 are each strictly below twice the divisor.",
+      "quantifiers": "The predicate is applied to each candidate n in the counting interval. Its divisor condition ranges over all divisors below n, which are the positive proper divisors for positive n.",
+      "scope_and_credit": "The primitive non-deficiency convention comes from Zelinsky's introduction on printed page 1 and supplies C in §3 on printed page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is outside the source quantifier. The singleton {2} is allowed and yields the odd primitive non-deficient family C_O.",
+      "clause": "fixed-prime-avoidance",
+      "conclusion": "Each admissible fixed M has its own limit for the family it defines. The universal statement permits the cutoff for any given accuracy to depend on M.",
+      "definitions": "Finset ℕ represents a finite set without repetitions. M.Nonempty and the primality condition restrict it to the source domain, and the conjunction defines C_M.",
+      "dependencies": "This clause uses Mathlib finsets, primality and natural divisibility together with the primitive non-deficiency predicate. Its quantifier is independent of the proof library.",
+      "hypotheses": "Nonemptiness and primality are both hypotheses of the implication. Each member of C_M must meet primitive non-deficiency and avoid divisibility by every element of M.",
+      "nonvacuity": "For any finite prime set M, a finite squarefree product of primes outside M has divisor-sum ratio above two once enough primes are used, since the reciprocal prime sum diverges. A smallest non-deficient divisor remains outside all the forbidden primes and is primitive.",
+      "quantifiers": "The target universally quantifies over finite sets M before forming the limit. The member test separately quantifies over every p in that same fixed M.",
+      "scope_and_credit": "Zelinsky defines C_M at the end of §3, printed page 9, and places the nonempty finite prime-set quantifier in Conjecture 15 on printed page 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A member at X is included in the count, and the interval is empty at X = 0. All real cutoffs between successive integers give the same two counts.",
+      "clause": "inclusive-count",
+      "conclusion": "For natural cutoff X the Lean function returns the paper's S(X). The numerator and denominator use identical cutoffs with S respectively B intersected with C_M and C_M.",
+      "definitions": "Finset.Icc 1 X enumerates the closed positive interval. Its filter keeps exactly the members of S, and card returns the number of those elements.",
+      "dependencies": "The target uses finite interval enumeration and classical decidability of the set predicate. Both counts are natural numbers before conversion for division.",
+      "hypotheses": "Only positive members enter either count. At a real cutoff x at least one, integer membership in the initial segment depends only on floor(x).",
+      "nonvacuity": "For any n in C_M, its own cutoff includes it in the denominator. If n is also in B, that cutoff includes it in the numerator as well.",
+      "quantifiers": "For each natural cutoff X and each of the two counted sets S, the count tests all natural numbers from one through X inclusive.",
+      "scope_and_credit": "The inclusive count S(x) is defined by Zelinsky in §3, printed page 9. The same convention applies to both sets in Conjecture 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean's division at zero only affects initial cutoffs, because each denominator is eventually positive. At real cutoffs both counts equal their values at the floor, and the floor tends to infinity.",
+      "clause": "relative-zero-limit",
+      "conclusion": "The frozen proposition asserts the zero limit for every admissible M. A proof that the ratio tends to one for M = {2} negates the whole proposition by uniqueness of real limits.",
+      "definitions": "The numerator counts B intersected with C_M. The denominator counts C_M, and the casts make the quotient real. The neighborhood filter is centered at zero.",
+      "dependencies": "The target uses Mathlib's real division and filter convergence. The separate TrureTuring refutation uses a counting lower bound and a relative-density-one theorem.",
+      "hypotheses": "The admissible parameter is a fixed nonempty finite set of primes. Each denominator is eventually positive because C_M has a member and its count is nondecreasing.",
+      "nonvacuity": "At M = {2} the family contains 945, which is also in B. The denominator is positive by cutoff 945, where the numerator also has a member.",
+      "quantifiers": "For each fixed admissible M, Tendsto requires that the quotient belongs to every neighborhood of zero for all sufficiently large natural cutoffs.",
+      "scope_and_credit": "The zero-limit claim belongs to Joshua Zelinsky's Conjecture 15 in §3, printed page 10. TrureTuring contributors supplied the subsequent formal negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6861c1026acdd4359a572f56606bcb2fa25b6c4199e33eca48882d3e970299b",
+  "repository": "lean4human/L4H-20261209-112621-BB5C-ZelinskyConjecture15RelativeDensity",
+  "reviewer_operation": "site-review-lPTHZWrcvu2PudoUTwsaWCx3WNI0QAhD53aPD02noAM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Joshua Zelinsky's arXiv:2005.12115v5 defines the divisor sum, radical and primitive non-deficiency in §1, printed page 1. Section 3, printed page 9, defines B with a strict inequality for all prime divisors, and defines the closed initial segment count, C and the prime-avoidance subfamily C_M. Conjecture 15 on printed page 10 universally quantifies over nonempty finite sets of primes and asserts the zero limit of the intersection count divided by the C_M count for each fixed set. The frozen README and Lean encode each of these clauses. Floor invariance justifies natural cutoffs, each C_M has an eventually positive count, and the convention at one leaves the intersection unchanged. The source records the affirmative conjecture, and TrureTuring is credited separately for a formal negation using the singleton {2}.",
+  "source_digest": "45642d61d75c5ad2c5435ccd9b2d51a76e1df884aa58315828a1e8edaeb44082",
+  "target_id": "proposition"
+}

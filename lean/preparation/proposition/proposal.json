@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\sigma(n)$ be the sum of its positive divisors, let $\\operatorname{rad}(n)$ be the product of its distinct prime divisors, and let $v_p(n)$ be the exponent of $p$ in $n$.",
+      "id": "radical-and-valuation",
+      "lean_fragment": "def zelinskyRadical (n : ℕ) : ℕ :=\n  ∏ p ∈ n.primeFactors, p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B=\\{n\\ge 2 : p^{v_p(n)+1}<2\\operatorname{rad}(n)\\text{ for every prime }p\\mid n\\}.",
+      "id": "all-component-bounds",
+      "lean_fragment": "def zelinskyComponentSet : Set ℕ :=\n  {n | 2 ≤ n ∧ ∀ p ∈ n.primeFactors,\n    (p : ℝ) ^ (n.factorization p + 1) < 2 * zelinskyRadical n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C$ be the set of primitive non-deficient positive integers. Its members satisfy $\\sigma(n)\\ge 2n$ and $\\sigma(d)<2d$ for every positive proper divisor $d$ of $n$.",
+      "id": "primitive-non-deficiency",
+      "lean_fragment": "def zelinskyPrimitiveNonDeficient (n : ℕ) : Prop :=\n  ¬ ((ArithmeticFunction.sigma 1 n : ℝ) < 2 * n) ∧\n    ∀ d ∈ n.divisors, d < n → (ArithmeticFunction.sigma 1 d : ℝ) < 2 * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty finite set $M$ of primes, let $C_M$ consist of those $n\\in C$ with $p\\nmid n$ for every $p\\in M$.",
+      "id": "fixed-prime-avoidance",
+      "lean_fragment": "∀ M : Finset ℕ, M.Nonempty → (∀ p ∈ M, p.Prime) →\n    zelinskyRelativeDensityZero\n      {n | zelinskyPrimitiveNonDeficient n ∧ ∀ p ∈ M, ¬ p ∣ n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S(x)=|\\{n\\in S:1\\le n\\le x\\}|$.",
+      "id": "inclusive-count",
+      "lean_fragment": "noncomputable def zelinskyCount (S : Set ℕ) (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter (fun n => n ∈ S)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zelinsky’s Conjecture 15 asks whether, for every such fixed $M$,\n$$\n\\lim_{x\\to\\infty}\\frac{(B\\cap C_M)(x)}{C_M(x)}=0.\n$$",
+      "id": "relative-zero-limit",
+      "lean_fragment": "def zelinskyRelativeDensityZero (S : Set ℕ) : Prop :=\n  Filter.Tendsto (fun X : ℕ =>\n    (zelinskyCount (zelinskyComponentSet ∩ S) X : ℝ) / zelinskyCount S X)\n    Filter.atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-243dc7cefb69f3e9dc2a520fa26fc91fa3f89fd8",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the zero-limit claim for every fixed nonempty finite prime set, using inclusive counts for the intersection and for the same prime-avoiding family.",
+      "credit": "Joshua Zelinsky posed this claim as Conjecture 15 in §3, printed page 10 of arXiv:2005.12115v5. The separate formal refutation is due to TrureTuring contributors.",
+      "motivation": "The conjecture measures how often all prime-power components satisfy a strict radical bound within a primitive non-deficient family that avoids specified primes.",
+      "statement": "For a positive integer $n$, let $\\sigma(n)$ be the sum of its positive divisors, let $\\operatorname{rad}(n)$ be the product of its distinct prime divisors, and let $v_p(n)$ be the exponent of $p$ in $n$. Put\n$$\nB=\\{n\\ge 2 : p^{v_p(n)+1}<2\\operatorname{rad}(n)\\text{ for every prime }p\\mid n\\}.\n$$\nLet $C$ be the set of primitive non-deficient positive integers. Its members satisfy $\\sigma(n)\\ge 2n$ and $\\sigma(d)<2d$ for every positive proper divisor $d$ of $n$. For a nonempty finite set $M$ of primes, let $C_M$ consist of those $n\\in C$ with $p\\nmid n$ for every $p\\in M$. Write $S(x)=|\\{n\\in S:1\\le n\\le x\\}|$. Zelinsky’s Conjecture 15 asks whether, for every such fixed $M$,\n$$\n\\lim_{x\\to\\infty}\\frac{(B\\cap C_M)(x)}{C_M(x)}=0.\n$$",
+      "title": "Zelinsky’s Conjecture 15 on relative density in prime-avoiding primitive non-deficient families"
+    },
+    "zh": {
+      "contribution": "形式化命题对每个固定的非空有限素数集断言相对密度为零，并对交集及对应的避素数族使用包含右端点的计数。",
+      "credit": "Joshua Zelinsky 在 arXiv:2005.12115v5 第 3 节印刷页 10 提出猜想 15。后续形式化否证由 TrureTuring 贡献者给出。",
+      "motivation": "此猜想研究一个避开指定素数的本原非亏数族中，所有素数幂分量都满足严格根基界的数所占的比例。",
+      "statement": "对正整数 $n$，记 $\\sigma(n)$ 为其正因子之和，$\\operatorname{rad}(n)$ 为其不同素因子的乘积，$v_p(n)$ 为 $p$ 在 $n$ 的素因子分解中的指数。令\n$$\nB=\\{n\\ge 2 : \\text{对每个素数 }p\\mid n,\\ p^{v_p(n)+1}<2\\operatorname{rad}(n)\\}.\n$$\n令 $C$ 为本原非亏正整数的集合，即 $\\sigma(n)\\ge2n$ 且每个正真因子 $d$ 都满足 $\\sigma(d)<2d$。对非空有限素数集 $M$，令 $C_M$ 由 $C$ 中不被 $M$ 内任何素数整除的数构成。记 $S(x)=|\\{n\\in S:1\\le n\\le x\\}|$。Zelinsky 的猜想 15 主张，对每个这样的固定 $M$，均有下式。\n$$\n\\lim_{x\\to\\infty}\\frac{(B\\cap C_M)(x)}{C_M(x)}=0\n$$",
+      "title": "Zelinsky 关于避开给定素数集的本原非亏数族相对密度的猜想 15"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-112621-BB5C-ZelinskyConjecture15RelativeDensity",
+  "review_scope": {
+    "boundary_cases": "Both counts include the right endpoint. The finite initial cutoffs with zero denominator have no effect on convergence. The convention at one has no effect on the intersection since one is deficient.",
+    "correspondence": {
+      "conclusion": "The real quotient with numerator counting B intersected with C_M and denominator counting C_M tends to zero for each admissible M.",
+      "correspondence": "The frozen proposition implements the six anchored clauses. At real cutoffs the same quotient is obtained by flooring, and denominator positivity holds on a tail for each admissible M.",
+      "definitions": "The frozen definitions implement the distinct-prime radical, the valuation plus one, the universal strict bound defining B, primitive non-deficiency, prime avoidance and the inclusive count.",
+      "hypotheses": "A finite set M must be nonempty and consist of primes. It is fixed before the limit, and the counts run over positive integers.",
+      "reviewer": "site-review-lPTHZWrcvu2PudoUTwsaWCx3WNI0QAhD53aPD02noAM",
+      "scope": "The target is the affirmative universal statement of Conjecture 15. Its instance M = {2} has the scope of Conjecture 13. The denominator in the nearby Conjecture 14 is B(x).",
+      "source_statement": "Joshua Zelinsky's Conjecture 15 in arXiv:2005.12115v5, §3, printed page 10, asserts that the proportion of B inside C_M tends to zero for each nonempty finite prime set M."
+    },
+    "dependencies": "The frozen proposition uses Mathlib's natural factorization and divisor arithmetic, finsets, real division and filters. The archived TrureTuring result is a separate proof of its negation.",
+    "domains": "The counted quantities are positive integers, M ranges over finite sets of natural primes, and the quotient and its limit are real. Natural cutoffs suffice by flooring.",
+    "nonvacuity": "For every finite M, divergence of the reciprocal prime sum gives a squarefree product outside M of divisor-sum ratio above two. A smallest non-deficient divisor belongs to C_M, yielding positivity of C_M(x) from that divisor onward.",
+    "preparer": "site-publication-243dc7cefb69f3e9dc2a520fa26fc91fa3f89fd8",
+    "reviewer": "site-review-lPTHZWrcvu2PudoUTwsaWCx3WNI0QAhD53aPD02noAM",
+    "source_sha256": "45642d61d75c5ad2c5435ccd9b2d51a76e1df884aa58315828a1e8edaeb44082",
+    "target_digest": "11d243d366d34d1eeef70bfeba03a46ca8356b0e34cf9f94e2a36a82a1d0f82f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2005.12115v5, §3, Conjecture 15, printed p. 10. The definition of C_M is at the end of p. 9, and the definitions of B, C and S(x) are on p. 9.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky proposed Conjecture 15 in the cited version. TrureTuring supplied a formal refutation of the complete universal claim by taking the nonempty finite prime set M = {2}. The fixed declaration is ZelinskyRadicalComponentConjecture15.result at commit 535a61d9363636db5c5fc9d172ae6101e76f057a.",
+    "revision": "243dc7cefb69f3e9dc2a520fa26fc91fa3f89fd8",
+    "sha256": "45642d61d75c5ad2c5435ccd9b2d51a76e1df884aa58315828a1e8edaeb44082"
+  },
+  "source_digest": "45642d61d75c5ad2c5435ccd9b2d51a76e1df884aa58315828a1e8edaeb44082",
+  "sources": {
+    "README.md": {
+      "sha256": "45642d61d75c5ad2c5435ccd9b2d51a76e1df884aa58315828a1e8edaeb44082"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\n/-- The radical of a positive integer is the product of its distinct prime divisors. -/\ndef zelinskyRadical (n : ℕ) : ℕ :=\n  ∏ p ∈ n.primeFactors, p\n\n/-- The set B in §3 of arXiv:2005.12115v5. -/\ndef zelinskyComponentSet : Set ℕ :=\n  {n | 2 ≤ n ∧ ∀ p ∈ n.primeFactors,\n    (p : ℝ) ^ (n.factorization p + 1) < 2 * zelinskyRadical n}\n\n/-- Non-deficiency and deficiency of every positive proper divisor. -/\ndef zelinskyPrimitiveNonDeficient (n : ℕ) : Prop :=\n  ¬ ((ArithmeticFunction.sigma 1 n : ℝ) < 2 * n) ∧\n    ∀ d ∈ n.divisors, d < n → (ArithmeticFunction.sigma 1 d : ℝ) < 2 * d\n\n/-- The inclusive counting function on positive integers. -/\nnoncomputable def zelinskyCount (S : Set ℕ) (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter (fun n => n ∈ S)).card\n\ndef zelinskyRelativeDensityZero (S : Set ℕ) : Prop :=\n  Filter.Tendsto (fun X : ℕ =>\n    (zelinskyCount (zelinskyComponentSet ∩ S) X : ℝ) / zelinskyCount S X)\n    Filter.atTop (𝓝 0)\n\n/-- Zelinsky's Conjecture 15, with its fixed nonempty finite prime-set quantifier. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : Finset ℕ, M.Nonempty → (∀ p ∈ M, p.Prime) →\n    zelinskyRelativeDensityZero\n      {n | zelinskyPrimitiveNonDeficient n ∧ ∀ p ∈ M, ¬ p ∣ n}\n",
+    "state": "preparing",
+    "target_digest": "11d243d366d34d1eeef70bfeba03a46ca8356b0e34cf9f94e2a36a82a1d0f82f"
+  },
+  "target_id": "proposition"
+}
