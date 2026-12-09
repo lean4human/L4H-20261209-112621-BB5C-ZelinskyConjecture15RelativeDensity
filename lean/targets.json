@@ -24,6 +24,30 @@
           "value": "对于每个固定的非空有限素数集，该猜想询问在避开这些素数的本原非亏数中，所有素数幂分量均满足严格不等式的数所占比例是否趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "Both counts include the right endpoint. The finite initial cutoffs with zero denominator have no effect on convergence. The convention at one has no effect on the intersection since one is deficient.",
+        "correspondence": {
+          "conclusion": "The real quotient with numerator counting B intersected with C_M and denominator counting C_M tends to zero for each admissible M.",
+          "correspondence": "The frozen proposition implements the six anchored clauses. At real cutoffs the same quotient is obtained by flooring, and denominator positivity holds on a tail for each admissible M.",
+          "definitions": "The frozen definitions implement the distinct-prime radical, the valuation plus one, the universal strict bound defining B, primitive non-deficiency, prime avoidance and the inclusive count.",
+          "hypotheses": "A finite set M must be nonempty and consist of primes. It is fixed before the limit, and the counts run over positive integers.",
+          "reviewer": "site-review-lPTHZWrcvu2PudoUTwsaWCx3WNI0QAhD53aPD02noAM",
+          "scope": "The target is the affirmative universal statement of Conjecture 15. Its instance M = {2} has the scope of Conjecture 13. The denominator in the nearby Conjecture 14 is B(x).",
+          "source_statement": "Joshua Zelinsky's Conjecture 15 in arXiv:2005.12115v5, §3, printed page 10, asserts that the proportion of B inside C_M tends to zero for each nonempty finite prime set M."
+        },
+        "dependencies": "The frozen proposition uses Mathlib's natural factorization and divisor arithmetic, finsets, real division and filters. The archived TrureTuring result is a separate proof of its negation.",
+        "domains": "The counted quantities are positive integers, M ranges over finite sets of natural primes, and the quotient and its limit are real. Natural cutoffs suffice by flooring.",
+        "evidence": {
+          "audit_sha256": "b8fb261a16f0b287facfc1a7871810d4cea73e0d0dab3f954feb3adf6a83fac1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6861c1026acdd4359a572f56606bcb2fa25b6c4199e33eca48882d3e970299b"
+        },
+        "nonvacuity": "For every finite M, divergence of the reciprocal prime sum gives a squarefree product outside M of divisor-sum ratio above two. A smallest non-deficient divisor belongs to C_M, yielding positivity of C_M(x) from that divisor onward.",
+        "preparer": "site-publication-243dc7cefb69f3e9dc2a520fa26fc91fa3f89fd8",
+        "reviewer": "site-review-lPTHZWrcvu2PudoUTwsaWCx3WNI0QAhD53aPD02noAM",
+        "source_sha256": "45642d61d75c5ad2c5435ccd9b2d51a76e1df884aa58315828a1e8edaeb44082",
+        "target_digest": "11d243d366d34d1eeef70bfeba03a46ca8356b0e34cf9f94e2a36a82a1d0f82f"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "243dc7cefb69f3e9dc2a520fa26fc91fa3f89fd8",
         "sha256": "45642d61d75c5ad2c5435ccd9b2d51a76e1df884aa58315828a1e8edaeb44082"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11d243d366d34d1eeef70bfeba03a46ca8356b0e34cf9f94e2a36a82a1d0f82f"
     }
   }
